@@ -1,8 +1,4 @@
 
-#2) создать словарь levels - для уровня
-#3) создать answers где будут храниться правильные и неправильные слова
-
-
 #------------------------Словари Слов на русско-английском по уровню----------------------------
 words_easy = { 
     "family":"семья", 
@@ -49,13 +45,15 @@ elif user_level == 3:
     words = words_hard
 else:
     print('Wrong input')  
+    exit()
 
 #-------------------------Цикл для тестирования----------------------------
 
 for eng, rus in words.items():
-    print(f'{eng}, {len(rus)} букв, начинается на {rus[0]}... ')
+    input("Нажмите Enter")
+    print(f'{eng}, {len(rus)} букв, начинается на {rus[0].upper()}... ')
     answer = input('Ваш ответ : ')
-    if answer == rus:
+    if answer.lower() == rus.lower():
         print(f'Верно, {eng} - это {rus}')
         answers[eng] = True
     else:
@@ -65,13 +63,13 @@ for eng, rus in words.items():
 #-------------------------Вывод результатов----------------------------
 
 
-print("Правильно отвечены слова:")
+print("Правильно отвеченые слова:")
 for word, bul in answers.items():
     if bul:
         print(word)
 
 
-print("Неправильно отвечены слова:")
+print("Неправильно отвеченые слова:")
 for word, bul in answers.items():
     if not bul:
         print(word)
