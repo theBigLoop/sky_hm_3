@@ -50,6 +50,35 @@ elif user_level == 3:
 else:
     print('Wrong input')  
 
+#-------------------------Цикл для тестирования----------------------------
+
+for eng, rus in words.items():
+    print(f'{eng}, {len(rus)} букв, начинается на {rus[0]}... ')
+    answer = input('Ваш ответ : ')
+    if answer == rus:
+        print(f'Верно, {eng} - это {rus}')
+        answers[eng] = True
+    else:
+        print(f'Неверно, {eng} - это {rus}')
+        answers[eng] = False
+
+#-------------------------Вывод результатов----------------------------
 
 
-print(words)
+print("Правильно отвечены слова:")
+for word, bul in answers.items():
+    if bul:
+        print(word)
+
+
+print("Неправильно отвечены слова:")
+for word, bul in answers.items():
+    if not bul:
+        print(word)
+
+#-------------------------Вывод уровня----------------------------
+
+correct_count = sum(answers.values())
+print("Ваш ранг:", levels[correct_count])
+    
+
